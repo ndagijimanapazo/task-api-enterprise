@@ -1,0 +1,22 @@
+name: Deploy to Azure
+
+on:
+  push:
+    branches:
+      - main
+      - uat
+      - preprod
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: cd app && npm install
+      - run: zip -r app.zip .
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploy step placeholder"
